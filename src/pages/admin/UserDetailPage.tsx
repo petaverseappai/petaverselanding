@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, ShieldCheck, LogOut, Phone } from "lucide-react";
 import {
@@ -32,13 +32,14 @@ import {
 } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ROUTES } from "@/constants/routes";
+import { ROUTES, adminPaths } from "@/constants/routes";
 import { fmtDate, fmtDateTime, userStatusTone, errMessage } from "@/lib/adminFormat";
 
 const ALL_ROLES: UserRole[] = ["User", "Vet", "ServiceProvider", "Admin"];
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [user, setUser] = useState<UserDetail | null>(null);
   const [pets, setPets] = useState<UserPet[]>([]);
   const [loading, setLoading] = useState(true);
@@ -179,7 +180,7 @@ export default function UserDetailPage() {
                 </THead>
                 <TBody>
                   {pets.map((p) => (
-                    <TR key={p.id}>
+                    <TR key={p.id} onClick={() => navigate(adminPaths.petDetail(p.id))}>
                       <TD className="font-medium text-gray-900">{p.name}</TD>
                       <TD>{p.species ?? "—"}</TD>
                       <TD>{p.breed ?? "—"}</TD>
