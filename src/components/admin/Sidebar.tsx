@@ -44,6 +44,7 @@ const GROUPS: NavGroup[] = [
     heading: "People",
     items: [
       { label: "Users", icon: Users, to: ROUTES.ADMIN_USERS },
+      { label: "Pets", icon: PawPrint, to: ROUTES.ADMIN_PETS },
     ],
   },
   {

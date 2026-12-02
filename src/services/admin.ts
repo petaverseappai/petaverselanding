@@ -68,6 +68,9 @@ import type {
   PageWrite,
   SitterPage,
   AdminSitterDetail,
+  AdminPetListItem,
+  AdminPetDetail,
+  AdminPetUpdateRequest,
 } from "@/types/admin.types";
 
 // Re-export types used in community and service provider pages
@@ -970,4 +973,47 @@ export async function suspendSitter(id: number, reason: string): Promise<void> {
 
 export async function reinstateSitter(id: number): Promise<void> {
   await api.post(`/admin/sitters/${id}/reinstate`);
+}
+
+// ---------------------------------------------------------------------------
+// Pets directory (api/admin/pets)
+// ---------------------------------------------------------------------------
+
+export async function getAdminPets(query: {
+  search?: string;
+  speciesId?: number;
+  breedId?: number;
+  ownerId?: string;
+  isVerified?: boolean;
+  page?: number;
+  pageSize?: number;
+} = {}): Promise<PagedResult<AdminPetListItem>> {
+  const { data } = await api.get<PagedResult<AdminPetListItem>>("/admin/pets", {
+    params: params(query),
+  });
+  return data;
+}
+
+export async function getAdminPet(id: number): Promise<AdminPetDetail> {
+  const { data } = await api.get<AdminPetDetail>(`/admin/pets/${id}`);
+  return data;
+}
+
+export async function updateAdminPet(id: number, body: AdminPetUpdateRequest): Promise<AdminPetDetail> {
+  const { data } = await api.put<AdminPetDetail>(`/admin/pets/${id}`, body);
+  return data;
+}
+
+export async function verifyAdminPet(id: number): Promise<AdminPetDetail> {
+  const { data } = await api.post<AdminPetDetail>(`/admin/pets/${id}/verify`);
+  return data;
+}
+
+export async function unverifyAdminPet(id: number): Promise<AdminPetDetail> {
+  const { data } = await api.post<AdminPetDetail>(`/admin/pets/${id}/unverify`);
+  return data;
+}
+
+export async function deleteAdminPet(id: number): Promise<void> {
+  await api.delete(`/admin/pets/${id}`);
 }

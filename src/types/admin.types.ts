@@ -1022,6 +1022,77 @@ export interface AdminRatingSummary {
 }
 
 // ---------------------------------------------------------------------------
+// Pets directory (api/admin/pets)
+// ---------------------------------------------------------------------------
+
+export interface AdminPetOwner {
+  userId: string;
+  displayName: string;
+  isPrimary: boolean;
+}
+
+export interface AdminPetMixBreed {
+  id: number;
+  name: string;
+}
+
+export interface AdminPetListItem {
+  id: number;
+  name: string;
+  species: string;
+  breed: string;
+  avatarUrl: string | null;
+  gender: string;
+  dateOfBirth: string | null;
+  isVerified: boolean;
+  ownerCount: number;
+  postCount: number;
+  followerCount: number;
+  createdAt: string;
+}
+
+export interface AdminPetDetail {
+  id: number;
+  name: string;
+  speciesId: number;
+  species: string;
+  breedId: number;
+  breed: string;
+  mixBreeds: AdminPetMixBreed[];
+  gender: string;
+  dateOfBirth: string | null;
+  sizeName: string | null;
+  sizeDisplayName: string | null;
+  coatColorName: string | null;
+  coatColorDisplayName: string | null;
+  microchipNumber: string | null;
+  microchipLocation: string | null;
+  sterilizationStatus: string | null;
+  sterilizationDate: string | null;
+  avatarUrl: string | null;
+  isVerified: boolean;
+  postCount: number;
+  followerCount: number;
+  owners: AdminPetOwner[];
+  createdAt: string;
+}
+
+export interface AdminPetUpdateRequest {
+  name: string;
+  speciesId: number;
+  breedId: number;
+  mixBreedIds: number[];
+  dateOfBirth: string | null;
+  gender: string;
+  sizeId: number | null;
+  coatColorId: number | null;
+  microchipNumber: string | null;
+  microchipLocation: string | null;
+  sterilizationStatus: string | null;
+  sterilizationDate: string | null;
+}
+
+// ---------------------------------------------------------------------------
 // Pet Sitters moderation (api/admin/sitters)
 // ---------------------------------------------------------------------------
 

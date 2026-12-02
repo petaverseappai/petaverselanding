@@ -54,6 +54,8 @@ export const ROUTES = {
   ADMIN_VISION_PROFILE_DETAIL: "/admin/vision-profiles/:id",
   ADMIN_SITTERS: "/admin/sitters",
   ADMIN_SITTER_DETAIL: "/admin/sitters/:id",
+  ADMIN_PETS: "/admin/pets",
+  ADMIN_PET_DETAIL: "/admin/pets/:id",
 } as const;
 
 // Helpers for building parameterized paths
@@ -64,6 +66,7 @@ export const adminPaths = {
   serviceProviderDetail: (id: number | string) => `/admin/service-providers/${id}`,
   visionProfileDetail: (id: number | string) => `/admin/vision-profiles/${id}`,
   sitterDetail: (id: number | string) => `/admin/sitters/${id}`,
+  petDetail: (id: number | string) => `/admin/pets/${id}`,
 };
 
 export const portalPaths = {
