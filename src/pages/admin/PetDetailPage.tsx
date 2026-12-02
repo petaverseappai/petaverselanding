@@ -98,9 +98,19 @@ export default function PetDetailPage() {
         </Button>
       </div>
 
-      <PageHeader
-        title={detail.name}
-        subtitle={`Pet ID ${detail.id}`}
+      <div className="flex items-center gap-4">
+        {detail.avatarUrl ? (
+          <img
+            src={detail.avatarUrl}
+            alt=""
+            className="h-16 w-16 rounded-full object-cover shrink-0 ring-2 ring-gray-100"
+          />
+        ) : (
+          <div className="h-16 w-16 rounded-full bg-gray-100 shrink-0 ring-2 ring-gray-200" />
+        )}
+        <PageHeader
+          title={detail.name}
+          subtitle={`Pet ID ${detail.id}`}
         actions={
           <div className="flex gap-2">
             {detail.isVerified ? (
@@ -136,6 +146,7 @@ export default function PetDetailPage() {
           </div>
         }
       />
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
