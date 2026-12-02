@@ -35,6 +35,8 @@ import OtpDashboardPage from "@/pages/admin/OtpDashboardPage";
 import AwsDashboardPage from "@/pages/admin/AwsDashboardPage";
 import VisionProfilesPage from "@/pages/admin/VisionProfilesPage";
 import VisionProfileDetailPage from "@/pages/admin/VisionProfileDetailPage";
+import SittersPage from "@/pages/admin/SittersPage";
+import SitterDetailPage from "@/pages/admin/SitterDetailPage";
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import { PortalProtectedRoute } from "@/components/portal/PortalProtectedRoute";
@@ -97,6 +99,8 @@ export function AppRouter() {
           <Route path={ROUTES.ADMIN_LEGAL} element={<LegalPage />} />
           <Route path={ROUTES.ADMIN_VISION_PROFILES} element={<VisionProfilesPage />} />
           <Route path={ROUTES.ADMIN_VISION_PROFILE_DETAIL} element={<VisionProfileDetailPage />} />
+          <Route path={ROUTES.ADMIN_SITTERS} element={<SittersPage />} />
+          <Route path={ROUTES.ADMIN_SITTER_DETAIL} element={<SitterDetailPage />} />
         </Route>
         <Route path={ROUTES.PORTAL_NO_PAGE} element={<PortalNoPagePage />} />
         <Route

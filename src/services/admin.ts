@@ -66,6 +66,8 @@ import type {
   PageListItem,
   PageDetail,
   PageWrite,
+  SitterPage,
+  AdminSitterDetail,
 } from "@/types/admin.types";
 
 // Re-export types used in community and service provider pages
@@ -932,4 +934,40 @@ export async function verifyPage(id: number, verified: boolean): Promise<PageDet
 
 export async function deletePage(id: number): Promise<void> {
   await api.delete(`/admin/pages/${id}`);
+}
+
+// ---------------------------------------------------------------------------
+// Pet Sitters moderation (api/admin/sitters)
+// ---------------------------------------------------------------------------
+
+export async function getSitters(query: {
+  status?: string;
+  page?: number;
+  pageSize?: number;
+} = {}): Promise<SitterPage> {
+  const { data } = await api.get<SitterPage>("/admin/sitters", {
+    params: params(query),
+  });
+  return data;
+}
+
+export async function getSitter(id: number): Promise<AdminSitterDetail> {
+  const { data } = await api.get<AdminSitterDetail>(`/admin/sitters/${id}`);
+  return data;
+}
+
+export async function approveSitter(id: number): Promise<void> {
+  await api.post(`/admin/sitters/${id}/approve`);
+}
+
+export async function rejectSitter(id: number, reason: string): Promise<void> {
+  await api.post(`/admin/sitters/${id}/reject`, { reason });
+}
+
+export async function suspendSitter(id: number, reason: string): Promise<void> {
+  await api.post(`/admin/sitters/${id}/suspend`, { reason });
+}
+
+export async function reinstateSitter(id: number): Promise<void> {
+  await api.post(`/admin/sitters/${id}/reinstate`);
 }

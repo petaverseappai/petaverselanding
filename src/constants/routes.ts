@@ -52,6 +52,8 @@ export const ROUTES = {
   ADMIN_AWS: "/admin/aws",
   ADMIN_VISION_PROFILES: "/admin/vision-profiles",
   ADMIN_VISION_PROFILE_DETAIL: "/admin/vision-profiles/:id",
+  ADMIN_SITTERS: "/admin/sitters",
+  ADMIN_SITTER_DETAIL: "/admin/sitters/:id",
 } as const;
 
 // Helpers for building parameterized paths
@@ -61,6 +63,7 @@ export const adminPaths = {
   communityDetail: (id: number | string) => `/admin/communities/${id}`,
   serviceProviderDetail: (id: number | string) => `/admin/service-providers/${id}`,
   visionProfileDetail: (id: number | string) => `/admin/vision-profiles/${id}`,
+  sitterDetail: (id: number | string) => `/admin/sitters/${id}`,
 };
 
 export const portalPaths = {

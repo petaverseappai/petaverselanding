@@ -1020,3 +1020,47 @@ export interface AdminRatingSummary {
   spiking: AdminRatingProviderStat[];
   lowestRated: AdminRatingProviderStat[];
 }
+
+// ---------------------------------------------------------------------------
+// Pet Sitters moderation (api/admin/sitters)
+// ---------------------------------------------------------------------------
+
+export type SitterStatus = "pending" | "active" | "paused" | "suspended" | "rejected" | "withdrawn";
+
+export interface SitterListItem {
+  id: number;
+  userId: string;
+  displayName: string;
+  bio: string | null;
+  status: SitterStatus;
+  rating: number | null;
+  distanceKm: number | null;
+  adminNote: string | null;
+  isAvailableNow: boolean;
+  createdAt: string;
+}
+
+export interface SitterPage {
+  items: SitterListItem[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export interface SitterReport {
+  id: number;
+  reporterName: string;
+  reason: string;
+  note: string | null;
+  createdAt: string;
+}
+
+export interface AdminSitterDetail {
+  profile: SitterListItem;
+  reports: SitterReport[];
+  accountAgeDays: number;
+  phoneVerified: boolean;
+  petCount: number;
+  hasActiveSuspension: boolean;
+}

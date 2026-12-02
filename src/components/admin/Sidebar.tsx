@@ -22,6 +22,7 @@ import {
   Cloud,
   Star,
   Eye,
+  PawPrint,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/constants/routes";
@@ -54,6 +55,7 @@ const GROUPS: NavGroup[] = [
       { label: "Service Providers", icon: Stethoscope, to: ROUTES.ADMIN_SERVICE_PROVIDERS },
 
       { label: "Ratings", icon: Star, to: ROUTES.ADMIN_RATINGS },
+      { label: "Pet Sitters", icon: PawPrint, to: ROUTES.ADMIN_SITTERS },
 
       { label: "Vision Profiles", icon: Eye, to: ROUTES.ADMIN_VISION_PROFILES },
 
