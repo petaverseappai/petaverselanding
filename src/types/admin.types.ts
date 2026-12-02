@@ -1027,10 +1027,16 @@ export interface AdminRatingSummary {
 
 export type SitterStatus = "pending" | "active" | "paused" | "suspended" | "rejected" | "withdrawn";
 
+export interface SitterUser {
+  id: string;
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+}
+
 export interface SitterListItem {
   id: number;
-  userId: string;
-  displayName: string;
+  user: SitterUser;
   bio: string | null;
   status: SitterStatus;
   rating: number | null;

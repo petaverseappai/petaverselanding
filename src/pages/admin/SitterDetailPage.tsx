@@ -129,7 +129,7 @@ export default function SitterDetailPage() {
       </div>
 
       <PageHeader
-        title={profile.displayName}
+        title={`${profile.user.firstName} ${profile.user.lastName}`}
         subtitle={`Sitter ID ${profile.id}`}
         actions={
           <div className="flex gap-2">

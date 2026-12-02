@@ -114,7 +114,7 @@ export default function SittersPage() {
             <TBody>
               {items.map((s) => (
                 <TR key={s.id} onClick={() => navigate(adminPaths.sitterDetail(s.id))}>
-                  <TD className="font-medium text-gray-900">{s.displayName}</TD>
+                  <TD className="font-medium text-gray-900">{s.user.firstName} {s.user.lastName}</TD>
                   <TD>
                     <Tag tone={sitterStatusTone(s.status)}>
                       {s.status.charAt(0).toUpperCase() + s.status.slice(1)}
