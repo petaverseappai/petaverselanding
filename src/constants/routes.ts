@@ -6,6 +6,7 @@ export const ROUTES = {
   PRIVACY: "/privacy",
   TERMS: "/terms",
   COMMUNITY_GUIDELINES: "/community-guidelines",
+  DELETE_ACCOUNT: "/delete-account",
 
   LOGIN: "/login",
 

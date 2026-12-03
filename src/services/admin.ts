@@ -242,6 +242,10 @@ export async function revokeUserSessions(id: string): Promise<void> {
   await api.post(`/admin/users/${id}/revoke-sessions`);
 }
 
+export async function deleteUser(id: string): Promise<void> {
+  await api.delete(`/admin/users/${id}`);
+}
+
 // ---------------------------------------------------------------------------
 // Lookups (§6)
 // ---------------------------------------------------------------------------

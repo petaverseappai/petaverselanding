@@ -8,6 +8,7 @@ import ResetPasswordPage from "@/pages/auth/ResetPasswordPage";
 import PrivacyPage from "@/pages/legal/PrivacyPage";
 import TermsPage from "@/pages/legal/TermsPage";
 import CommunityGuidelinesPage from "@/pages/legal/CommunityGuidelinesPage";
+import DeleteAccountPage from "@/pages/legal/DeleteAccountPage";
 import LoginPage from "@/pages/auth/LoginPage";
 import DashboardPage from "@/pages/admin/DashboardPage";
 import ModerationPage from "@/pages/admin/ModerationPage";
@@ -65,6 +66,7 @@ export function AppRouter() {
         <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />
         <Route path={ROUTES.TERMS} element={<TermsPage />} />
         <Route path={ROUTES.COMMUNITY_GUIDELINES} element={<CommunityGuidelinesPage />} />
+        <Route path={ROUTES.DELETE_ACCOUNT} element={<DeleteAccountPage />} />
         <Route path={ROUTES.LOGIN} element={<LoginPage />} />
         <Route path={ROUTES.ADMIN_LOGIN} element={<Navigate to={ROUTES.LOGIN} replace />} />
         <Route path={ROUTES.PORTAL_LOGIN} element={<Navigate to={ROUTES.LOGIN} replace />} />

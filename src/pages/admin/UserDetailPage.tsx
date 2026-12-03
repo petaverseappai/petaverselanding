@@ -11,6 +11,7 @@ import {
   reinstateUser,
   forceVerifyPhone,
   revokeUserSessions,
+  deleteUser,
 } from "@/services/admin";
 import type { UserDetail, UserPet, UserRole } from "@/types/admin.types";
 import {
@@ -47,6 +48,7 @@ export default function UserDetailPage() {
   const [rolesOpen, setRolesOpen] = useState(false);
   const [suspendOpen, setSuspendOpen] = useState(false);
   const [banOpen, setBanOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const load = () => {
     if (!id) return;
@@ -121,6 +123,14 @@ export default function UserDetailPage() {
                 Reinstate
               </Button>
             )}
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+              onClick={() => setDeleteOpen(true)}
+            >
+              Delete account
+            </Button>
           </>
         }
       />
@@ -297,6 +307,21 @@ export default function UserDetailPage() {
         onSubmit={async (reason) => {
           await runAction(() => banUser(user.id, { reason }), "User banned.");
           setBanOpen(false);
+        }}
+      />
+
+      <DeleteModal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        userName={`${user.firstName} ${user.lastName}`}
+        onConfirm={async () => {
+          try {
+            await deleteUser(user.id);
+            toast.success("Account deleted.");
+            navigate(ROUTES.ADMIN_USERS);
+          } catch (e) {
+            toast.error(errMessage(e, "Failed to delete account."));
+          }
         }}
       />
     </div>
@@ -486,6 +511,53 @@ function BanModal({
       <Field label="Reason">
         <Textarea value={reason} onChange={setReason} placeholder="Reason for ban" />
       </Field>
+    </Modal>
+  );
+}
+
+function DeleteModal({
+  open,
+  onClose,
+  userName,
+  onConfirm,
+}: {
+  open: boolean;
+  onClose: () => void;
+  userName: string;
+  onConfirm: () => Promise<void>;
+}) {
+  const [saving, setSaving] = useState(false);
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Delete account"
+      footer={
+        <>
+          <Button variant="outline" size="sm" onClick={onClose} disabled={saving}>
+            Cancel
+          </Button>
+          <Button
+            size="sm"
+            className="bg-red-600 text-white hover:bg-red-700"
+            disabled={saving}
+            onClick={async () => {
+              setSaving(true);
+              await onConfirm();
+              setSaving(false);
+            }}
+          >
+            {saving ? "Deleting..." : "Delete permanently"}
+          </Button>
+        </>
+      }
+    >
+      <p className="text-sm text-gray-700">
+        You are about to permanently delete the account for{" "}
+        <strong>{userName}</strong>. This will erase their profile, pets, health
+        records, posts, and all associated data. This action cannot be undone.
+      </p>
     </Modal>
   );
 }
