@@ -36,7 +36,7 @@ export default function DeleteAccountPage() {
           <li>Tap <strong>Delete Account</strong>.</li>
           <li>Read the warning and tap <strong>Confirm</strong> to proceed.</li>
           <li>Enter your account password to verify it's you.</li>
-          <li>Tap <strong>Delete Account</strong> — your account is permanently deleted immediately.</li>
+          <li>Tap <strong>Delete Account</strong>. Your account is permanently deleted immediately.</li>
         </ol>
 
         <h2 className="mt-10 text-xl font-semibold text-gray-900">Can't Access the App?</h2>
@@ -64,15 +64,15 @@ export default function DeleteAccountPage() {
         <h2 className="mt-10 text-xl font-semibold text-gray-900">What May Be Retained</h2>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-[15px] leading-relaxed">
           <li>
-            <strong>Co-owned pets</strong> — if a pet has other co-owners, the pet and its health records are
+            <strong>Co-owned pets:</strong> if a pet has other co-owners, the pet and its health records are
             retained under those owners' accounts. Only your ownership is removed.
           </li>
           <li>
-            <strong>Service provider history</strong> — if you operated as a service provider, your appointment
+            <strong>Service provider history:</strong> if you operated as a service provider, your appointment
             history is preserved for clients but your account details are detached from it.
           </li>
           <li>
-            <strong>Anonymized analytics and crash logs</strong> — retained up to 90 days by Firebase, after
+            <strong>Anonymized analytics and crash logs:</strong> retained up to 90 days by Firebase, after
             which they cannot be linked to your identity.
           </li>
         </ul>
