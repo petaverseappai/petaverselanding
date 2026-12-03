@@ -1105,15 +1105,38 @@ export interface SitterUser {
   avatarUrl: string | null;
 }
 
+export interface SitterAvailabilitySlot {
+  dayOfWeek: number;
+  morning: boolean;
+  afternoon: boolean;
+  evening: boolean;
+}
+
+export interface SitterPricing {
+  minPrice: number;
+  maxPrice: number;
+  currency: string;
+}
+
 export interface SitterListItem {
   id: number;
   user: SitterUser;
   bio: string | null;
+  city: string | null;
   status: SitterStatus;
   rating: number | null;
+  reviewCount: number;
   distanceKm: number | null;
   adminNote: string | null;
   isAvailableNow: boolean;
+  services: number[];
+  acceptedSpeciesIds: number[];
+  acceptedSizeIds: number[];
+  pricing: SitterPricing | null;
+  availability: SitterAvailabilitySlot[];
+  maxPets: number | null;
+  memberSinceYear: number | null;
+  photoUrls: string[];
   createdAt: string;
 }
 

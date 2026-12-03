@@ -8,8 +8,10 @@ import {
   rejectSitter,
   suspendSitter,
   reinstateSitter,
+  getLookupsByType,
+  getLookupItems,
 } from "@/services/admin";
-import type { AdminSitterDetail, SitterStatus } from "@/types/admin.types";
+import type { AdminSitterDetail, SitterStatus, LookupItem } from "@/types/admin.types";
 import {
   PageHeader,
   Panel,
@@ -23,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { fmtDate, fmtDateTime, errMessage } from "@/lib/adminFormat";
 import type { Tone } from "@/components/admin/ui";
+
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function sitterStatusTone(status: SitterStatus): Tone {
   switch (status) {
@@ -45,15 +49,31 @@ export default function SitterDetailPage() {
   const [detail, setDetail] = useState<AdminSitterDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [servicesMap, setServicesMap] = useState<Record<number, string>>({});
+  const [speciesMap, setSpeciesMap] = useState<Record<number, string>>({});
+  const [sizesMap, setSizesMap] = useState<Record<number, string>>({});
 
   const [actionModal, setActionModal] = useState<ActionModal>(null);
   const [reason, setReason] = useState("");
 
+  const toMap = (items: LookupItem[]) =>
+    Object.fromEntries(items.map((i) => [i.id, i.name]));
+
   const load = () => {
     if (!id) return;
     setLoading(true);
-    getSitter(Number(id))
-      .then(setDetail)
+    Promise.all([
+      getSitter(Number(id)),
+      getLookupsByType("services"),
+      getLookupsByType("species"),
+      getLookupItems("petsizes", { pageSize: 100 }),
+    ])
+      .then(([sitter, services, species, sizes]) => {
+        setDetail(sitter);
+        setServicesMap(toMap(services));
+        setSpeciesMap(toMap(species));
+        setSizesMap(toMap(sizes.items));
+      })
       .catch(() => toast.error("Failed to load sitter."))
       .finally(() => setLoading(false));
   };
@@ -128,9 +148,19 @@ export default function SitterDetailPage() {
         </Button>
       </div>
 
-      <PageHeader
-        title={`${profile.user.firstName} ${profile.user.lastName}`}
-        subtitle={`Sitter ID ${profile.id}`}
+      <div className="flex items-center gap-4">
+        {profile.user.avatarUrl ? (
+          <img
+            src={profile.user.avatarUrl}
+            alt=""
+            className="h-16 w-16 rounded-full object-cover shrink-0 ring-2 ring-gray-100"
+          />
+        ) : (
+          <div className="h-16 w-16 rounded-full bg-gray-100 shrink-0 ring-2 ring-gray-200" />
+        )}
+        <PageHeader
+          title={`${profile.user.firstName} ${profile.user.lastName}`}
+          subtitle={`Sitter ID ${profile.id}`}
         actions={
           <div className="flex gap-2">
             {(status === "pending") && (
@@ -180,6 +210,7 @@ export default function SitterDetailPage() {
           </div>
         }
       />
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
@@ -221,6 +252,108 @@ export default function SitterDetailPage() {
               )}
             </div>
           </Panel>
+
+          <Panel>
+            <div className="p-5 space-y-4">
+              <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+                Services & Preferences
+              </h2>
+              <div className="grid grid-cols-2 gap-4">
+                <InfoRow label="City">{profile.city ?? "—"}</InfoRow>
+                <InfoRow label="Member since">{profile.memberSinceYear ?? "—"}</InfoRow>
+                <InfoRow label="Reviews">{profile.reviewCount}</InfoRow>
+                <InfoRow label="Max pets">{profile.maxPets ?? "—"}</InfoRow>
+                <InfoRow label="Pricing">
+                  {profile.pricing
+                    ? profile.pricing.minPrice === 0 && profile.pricing.maxPrice === 0
+                      ? "Free"
+                      : `${profile.pricing.minPrice}–${profile.pricing.maxPrice} ${profile.pricing.currency}`
+                    : "—"}
+                </InfoRow>
+              </div>
+              {profile.services.length > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-gray-500 mb-2">Services</p>
+                  <div className="flex flex-wrap gap-1">
+                    {profile.services.map((id) => (
+                      <Tag key={id} tone="blue">{servicesMap[id] ?? `#${id}`}</Tag>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {profile.acceptedSpeciesIds.length > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-gray-500 mb-2">Accepted species</p>
+                  <div className="flex flex-wrap gap-1">
+                    {profile.acceptedSpeciesIds.map((id) => (
+                      <Tag key={id} tone="orange">{speciesMap[id] ?? `#${id}`}</Tag>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {profile.acceptedSizeIds.length > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-gray-500 mb-2">Accepted sizes</p>
+                  <div className="flex flex-wrap gap-1">
+                    {profile.acceptedSizeIds.map((id) => (
+                      <Tag key={id} tone="gray">{sizesMap[id] ?? `#${id}`}</Tag>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </Panel>
+
+          <Panel>
+            <div className="p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+                Availability
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-center">
+                  <thead>
+                    <tr>
+                      <th className="py-1 pr-3 text-left text-xs font-medium text-gray-400 uppercase">Day</th>
+                      <th className="py-1 px-3 text-xs font-medium text-gray-400 uppercase">Morning</th>
+                      <th className="py-1 px-3 text-xs font-medium text-gray-400 uppercase">Afternoon</th>
+                      <th className="py-1 px-3 text-xs font-medium text-gray-400 uppercase">Evening</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {profile.availability.map((slot) => (
+                      <tr key={slot.dayOfWeek}>
+                        <td className="py-2 pr-3 text-left font-medium text-gray-700">{DAYS[slot.dayOfWeek]}</td>
+                        <td className="py-2 px-3"><Dot on={slot.morning} /></td>
+                        <td className="py-2 px-3"><Dot on={slot.afternoon} /></td>
+                        <td className="py-2 px-3"><Dot on={slot.evening} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Panel>
+
+          {profile.photoUrls.length > 0 && (
+            <Panel>
+              <div className="p-5 space-y-3">
+                <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+                  Photos ({profile.photoUrls.length})
+                </h2>
+                <div className="grid grid-cols-3 gap-2">
+                  {profile.photoUrls.map((url) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={url}
+                        alt=""
+                        className="h-28 w-full rounded-lg object-cover hover:opacity-90 transition-opacity"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Panel>
+          )}
 
           {reports.length > 0 && (
             <Panel>
@@ -315,5 +448,13 @@ function InfoRow({
       <span className="text-sm text-gray-500">{label}</span>
       <span className="text-sm text-gray-900">{children}</span>
     </div>
+  );
+}
+
+function Dot({ on }: { on: boolean }) {
+  return (
+    <span
+      className={`inline-block h-2.5 w-2.5 rounded-full ${on ? "bg-green-500" : "bg-gray-200"}`}
+    />
   );
 }

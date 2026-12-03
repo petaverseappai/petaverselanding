@@ -128,8 +128,22 @@ export default function UserDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Panel className="p-6">
-            <h3 className="mb-4 text-sm font-semibold text-gray-900">Profile</h3>
+            <div className="mb-4 flex items-center gap-4">
+              {user.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={`${user.firstName} ${user.lastName}`}
+                  className="h-16 w-16 rounded-full object-cover ring-2 ring-gray-100"
+                />
+              ) : (
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-xl font-semibold text-gray-400">
+                  {user.firstName[0]}{user.lastName[0]}
+                </div>
+              )}
+              <h3 className="text-sm font-semibold text-gray-900">Profile</h3>
+            </div>
             <dl className="grid grid-cols-2 gap-4 text-sm">
+              <Info label="User code">{user.userCode}</Info>
               <Info label="Email">
                 {user.email}{" "}
                 {user.emailConfirmed ? (
@@ -138,6 +152,7 @@ export default function UserDetailPage() {
                   <Tag tone="amber">unconfirmed</Tag>
                 )}
               </Info>
+              {user.pendingEmail && <Info label="Pending email">{user.pendingEmail}</Info>}
               <Info label="Phone">
                 {user.mobileNumber}{" "}
                 {user.phoneConfirmed ? (
@@ -146,9 +161,14 @@ export default function UserDetailPage() {
                   <Tag tone="amber">unconfirmed</Tag>
                 )}
               </Info>
-              {user.pendingEmail && <Info label="Pending email">{user.pendingEmail}</Info>}
               <Info label="Date of birth">{fmtDate(user.dateOfBirth)}</Info>
-              <Info label="Location">{user.locationName ?? "—"}</Info>
+              <Info label="Location">
+                {user.locationName
+                  ? user.locationName
+                  : user.latitude != null && user.longitude != null
+                  ? `${user.latitude.toFixed(5)}, ${user.longitude.toFixed(5)}`
+                  : "—"}
+              </Info>
               <Info label="Roles">
                 <div className="flex flex-wrap gap-1">
                   {user.roles.map((r) => (
